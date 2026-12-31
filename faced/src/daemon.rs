@@ -402,7 +402,7 @@ impl FpdIface {
     }
 
     /// State of the model files: "ready", "missing" or "downloading".
-    /// Extension of the fingerprint API for the Visage settings page.
+    /// Extension of the fingerprint API for the Face settings page.
     fn model_status(&self) -> String {
         if self.svc.fetching.load(Ordering::SeqCst) {
             "downloading".to_string()
@@ -457,7 +457,7 @@ impl FpdIface {
     }
 
     /// Rename an enrolled face (extension of the fingerprint API, used by the
-    /// Visage settings page). Allowed while idle or with an armed Identify.
+    /// Face settings page). Allowed while idle or with an armed Identify.
     async fn rename_face(
         &self,
         old_key: String,

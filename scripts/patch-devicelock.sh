@@ -1,5 +1,5 @@
 #!/bin/sh
-# Add (apply) or remove (revert) the "Visage" section in Jolla's Device lock
+# Add (apply) or remove (revert) the "Face" section in Jolla's Device lock
 # settings page. The stock page is owned by jolla-settings-system; a copy of
 # the original file is kept under /var/lib/sailfish-faceunlock so revert
 # restores it. Running apply twice is harmless.
@@ -44,7 +44,7 @@ case "${1:-apply}" in
         if grep -q 'sailfish-faceunlock begin' "$tmp"; then
             chmod 0644 "$tmp"
             mv "$tmp" "$TARGET"
-            echo "faceunlock: Visage section added to the Device lock page"
+            echo "faceunlock: Face section added to the Device lock page"
         else
             rm -f "$tmp"
             echo "faceunlock: anchor not found in $TARGET (SFOS page changed?)" >&2

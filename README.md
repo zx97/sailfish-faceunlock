@@ -18,10 +18,10 @@ The stock components drive it unchanged:
   for an authentication; the daemon looks at the front camera, matches the
   face against the enrolled templates and emits `Identified(key)`, which
   unlocks the device like a matching finger.
-- **Settings → Device lock → Visage**: a section added to Jolla's device lock
+- **Settings → Device lock → Face**: a section added to Jolla's device lock
   page (`scripts/patch-devicelock.sh`; the stock file is backed up and
   restored on removal) with the same look as the fingerprint section and a
-  « Gérer les visages » button opening this package's page. The page lists the
+  "Manage faces" button opening this package's page. The page lists the
   enrolled faces (`GetAll`), enrolls a new one (`Enroll`, progress fed by
   `EnrollProgressChanged`, drawn as an animated wireframe face with a scanner
   sweep, five detection points and one dot per captured sample), renames
@@ -32,7 +32,7 @@ The stock components drive it unchanged:
   enrollment restart from a fresh anchor instead of stalling.
 - **Settings → Device lock → Fingerprints**: Jolla's own page still drives the
   same daemon (`Enroll`, `GetAll`, `Remove`). It works, but its wording says
-  "fingerprint"; the *Visage* page is the one to use for faces.
+  "fingerprint"; the *Face* page is the one to use for faces.
 - **Other apps** that request an authentication through the device lock
   (`RequestPermission`) get the same face check.
 
@@ -43,7 +43,7 @@ compared by cosine similarity. Frames come from the front camera through
 GStreamer's `droidcamsrc` element. Nothing leaves the phone.
 
 The two model files come from InsightFace (`buffalo_s`, non-commercial
-research licence) and are not bundled: the Visage page downloads them from
+research licence) and are not bundled: the Face page downloads them from
 the upstream release on first use.
 
 ## Requirements
@@ -65,7 +65,7 @@ devel-su rpm -Uvh sailfish-faceunlock-0.1.0-1.aarch64.rpm
 
 `%post` stops and masks `sailfish-fpd.service` (the stock fingerprint daemon),
 then enables and starts `sailfish-faced.service`, which takes over the bus
-name `org.sailfishos.fingerprint1` and adds the *Visage* section to Settings.
+name `org.sailfishos.fingerprint1` and adds the *Face* section to Settings.
 
 Only one of the two unlock methods is active at a time; switch with:
 
@@ -82,11 +82,14 @@ owns the bus name, so the fingerprints reappear with the switch back.
 
 ## First run
 
+The button labels below are the English UI strings; they follow the device
+language.
+
 1. Unlock the phone with the security code and keep the display on.
-2. Open *Settings → Device lock → Visage → Gérer les visages*. The page says
+2. Open *Settings → Device lock → Face → Manage faces*. The page says
    the recognition models are missing, shows their source and licence; tap
-   *Télécharger les modèles* and wait for the ~127 MB download (progress bar).
-3. Tap *Ajouter un visage* and look at the front camera in decent light;
+   *Download the models* and wait for the ~127 MB download (progress bar).
+3. Tap *Add a face* and look at the front camera in decent light;
    the wireframe face, capture points and sample dots fill in (five samples,
    2-3 s).
 4. Lock the phone, wake the screen (power button) and look at the camera: the

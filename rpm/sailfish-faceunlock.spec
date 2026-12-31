@@ -27,7 +27,7 @@ Frames come from the front camera through GStreamer's droidcamsrc.
 
 The two ONNX model files come from InsightFace (buffalo_s) and are licensed
 for non-commercial research use only, so they are not shipped in this
-package: the Visage settings page (or "faced --fetch-models") downloads them
+package: the Face settings page (or "faced --fetch-models") downloads them
 from https://github.com/deepinsight/insightface/releases/tag/v0.7 on first
 use.
 
@@ -65,7 +65,7 @@ fi
 systemctl daemon-reload >/dev/null 2>&1 || :
 systemctl enable sailfish-faced.service >/dev/null 2>&1 || :
 systemctl restart sailfish-faced.service >/dev/null 2>&1 || :
-# Add the "Visage" section to Jolla's Device lock page (keeps a backup).
+# Add the "Face" section to Jolla's Device lock page (keeps a backup).
 /usr/libexec/sailfish-faceunlock/patch-devicelock.sh apply >/dev/null 2>&1 || :
 # Settings keeps its page list in memory; restart it so the section shows up.
 pkill -x jolla-settings >/dev/null 2>&1 || :

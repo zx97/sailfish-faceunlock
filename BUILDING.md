@@ -39,7 +39,7 @@ for tests:
 scripts/fetch-models.sh     # downloads det_500m.onnx + w600k_mbf.onnx into models/
 ```
 
-On the phone the Visage page (or `faced --fetch-models`) downloads the same
+On the phone the Face page (or `faced --fetch-models`) downloads the same
 two files; the upstream detector is patched in memory at load time
 (`core-rs/src/onnx_patch.rs`), so no converted file is needed anywhere.
 
@@ -107,7 +107,7 @@ with the payload laid out as the spec's `%install` expects (see
   and creates a GitLab release with the `.rpm` link on tags.
 
 The RPM never contains the InsightFace models; the device downloads them from
-the upstream release from the Visage page.
+the upstream release from the Face page.
 
 ## 7. Deploy by hand
 

@@ -73,8 +73,8 @@ device lock daemon uses plus the rest for completeness.
 | `GetAll` | — | `as` | Stored face keys. |
 | `GetState` | — | `s` | `FPSTATE_IDLE`, `FPSTATE_IDENTIFYING`, … |
 | `SetUser` | `u` uid | `i32` | Accepted and ignored (single-user store, root path). |
-| `RenameFace` | `ss` old, new | `i32` | Extension of this daemon, used by the Visage page. Idle or armed `Identify`; `5` if the new name is taken, `6` if the old one is unknown. |
-| `ModelStatus` | — | `s` | `ready`, `missing` or `downloading`. Extension used by the Visage page to show the download button. |
+| `RenameFace` | `ss` old, new | `i32` | Extension of this daemon, used by the Face page. Idle or armed `Identify`; `5` if the new name is taken, `6` if the old one is unknown. |
+| `ModelStatus` | — | `s` | `ready`, `missing` or `downloading`. Extension used by the Face page to show the download button. |
 | `FetchModels` | — | `i32` | Starts the model download in a thread; progress arrives as `ModelsChanged`. |
 
 ### Signals
@@ -210,7 +210,7 @@ The embedding model (`w600k_mbf.onnx`) needs no conversion.
 
 Because InsightFace licenses the weights for non-commercial research only,
 the package ships none: root-only
-`/var/lib/sailfish-faceunlock/models/` is filled on demand from the Visage
+`/var/lib/sailfish-faceunlock/models/` is filled on demand from the Face
 page (`FetchModels`) or `faced --fetch-models`. The daemon runs the system
 `curl` on the upstream `buffalo_s.zip` (~127 MB, progress from the growing
 file size), then a minimal ZIP reader (stored/deflate entries, `flate2` for
@@ -248,8 +248,8 @@ moment the screen turns on. If MCE cannot be reached the gate fails open.
 Jolla's Settings app builds its pages from `/usr/share/jolla-settings/entries/*.json`.
 The package registers no top-level page; instead a section *inside* the
 stock device lock page is added: `/usr/libexec/sailfish-faceunlock/patch-devicelock.sh` inserts
-the block `devicelock-face-section.qml` (a `Visage` section styled like the
-fingerprint section, with a « Gérer les visages » button pushing
+the block `devicelock-face-section.qml` (a `Face` section styled like the
+fingerprint section, with a "Manage faces" button pushing
 `/usr/share/jolla-settings/pages/sailfish-faceunlock/FaceUnlockPage.qml`)
 before the security code section, after keeping a copy of the original file in
 `/var/lib/sailfish-faceunlock/devicelock.qml.orig`. `%post` applies it (and
