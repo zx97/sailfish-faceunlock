@@ -1,0 +1,8 @@
+/target/
+/.cargo-home/
+*.rpm
+*.ppm
+/dev/
+/.opencode/
+models/*.onnx
+translations/ts/

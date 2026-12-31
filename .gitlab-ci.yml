@@ -1,0 +1,45 @@
+stages:
+  - test
+  - package
+  - release
+
+test:
+  stage: test
+  image: rust:bookworm
+  script:
+    - cargo test --workspace
+
+package:
+  stage: package
+  image: rust:bookworm
+  variables:
+    CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq gcc-aarch64-linux-gnu libc6-dev-arm64-cross rpm bzip2
+    - rustup target add aarch64-unknown-linux-gnu
+  script:
+    - cargo build --release --target aarch64-unknown-linux-gnu -p faced
+    - scripts/build-rpm.sh
+  artifacts:
+    paths:
+      - sailfish-faceunlock-*.rpm
+    expire_in: never
+
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v/
+  needs:
+    - package
+  script:
+    - echo "releasing sailfish-faceunlock $CI_COMMIT_TAG"
+  release:
+    tag_name: $CI_COMMIT_TAG
+    name: "sailfish-faceunlock $CI_COMMIT_TAG"
+    description: "sailfish-faceunlock $CI_COMMIT_TAG"
+    assets:
+      links:
+        - name: "sailfish-faceunlock-0.1.0-1.aarch64.rpm"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/sailfish-faceunlock-0.1.0-1.aarch64.rpm?job=package"

@@ -1,0 +1,42 @@
+#!/bin/sh
+# Choose which daemon owns org.sailfishos.fingerprint1.
+#
+#   sailfish-faceunlock-switch face         face unlock (sailfish-faced)
+#   sailfish-faceunlock-switch fingerprint  fingerprint (stock sailfish-fpd)
+#   sailfish-faceunlock-switch status       which one is running
+#
+# Must run as root (devel-su).
+set -eu
+
+case "${1:-status}" in
+    face)
+        systemctl stop sailfish-fpd.service 2>/dev/null || :
+        systemctl mask sailfish-fpd.service
+        systemctl unmask sailfish-faced.service 2>/dev/null || :
+        systemctl enable sailfish-faced.service
+        systemctl restart sailfish-faced.service
+        echo "face unlock active (org.sailfishos.fingerprint1 -> sailfish-faced)"
+        ;;
+    fingerprint)
+        systemctl stop sailfish-faced.service 2>/dev/null || :
+        systemctl disable sailfish-faced.service 2>/dev/null || :
+        systemctl mask sailfish-faced.service
+        systemctl unmask sailfish-fpd.service
+        systemctl enable sailfish-fpd.service 2>/dev/null || :
+        systemctl start sailfish-fpd.service
+        echo "fingerprint active (org.sailfishos.fingerprint1 -> sailfish-fpd)"
+        ;;
+    status)
+        if systemctl is-active --quiet sailfish-faced.service; then
+            echo "face unlock active"
+        elif systemctl is-active --quiet sailfish-fpd.service; then
+            echo "fingerprint active"
+        else
+            echo "no fingerprint daemon running"
+        fi
+        ;;
+    *)
+        echo "usage: $0 face|fingerprint|status" >&2
+        exit 64
+        ;;
+esac
