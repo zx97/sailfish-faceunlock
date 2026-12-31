@@ -3,6 +3,16 @@ name: build
 on:
   push:
     branches: [main]
+    paths:
+      - "core-rs/**"
+      - "faced/**"
+      - "settings/**"
+      - "translations/**"
+      - "rpm/**"
+      - "scripts/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/**"
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
