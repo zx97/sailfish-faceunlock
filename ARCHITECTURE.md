@@ -39,9 +39,11 @@ flowchart LR
     FACED -.->|"get_display_status"| MCE
 ```
 
-`org.sailfishos.fingerprint1` is a single-owner bus name. The stock
-`sailfish-fpd` (fingerprint daemon) normally owns it; the package masks that
-service and `sailfish-faced.service` claims the name instead. The device lock
+`org.sailfishos.fingerprint1` is a single-owner bus name, so face unlock and
+fingerprint unlock are mutually exclusive: while `sailfish-faced.service`
+holds the name, the stock `sailfish-fpd` (fingerprint daemon) is masked and
+stopped and the sensor cannot unlock the device (its templates stay stored).
+`sailfish-faceunlock-switch` moves the name between the two services. The device lock
 daemon notices the name owner change (`QDBusServiceWatcher`) and uses the new
 owner with the same protocol.
 

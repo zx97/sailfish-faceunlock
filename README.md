@@ -4,6 +4,14 @@ Face unlock for Sailfish OS, plugged in where the fingerprint reader sits:
 the daemon owns `org.sailfishos.fingerprint1` on the system bus, the interface
 Sailfish's own device lock (`sailfish-devicelock-fpd`) is a client of.
 
+**Face unlock and fingerprint unlock are mutually exclusive.** The bus name
+`org.sailfishos.fingerprint1` has a single owner: while face unlock is active,
+`sailfish-fpd.service` (the stock fingerprint daemon) is stopped and masked
+and the fingerprint sensor does not unlock the device. The fingerprint
+templates stay stored in `sailfish-fpd`; `sailfish-faceunlock-switch
+fingerprint` gives the bus name back to it and disables face unlock
+(`sailfish-faceunlock-switch face` reverses it).
+
 The stock components drive it unchanged:
 
 - **Lock screen / device lock**: `Identify` is called when the lock screen asks
@@ -59,7 +67,7 @@ devel-su rpm -Uvh sailfish-faceunlock-0.1.0-1.aarch64.rpm
 then enables and starts `sailfish-faced.service`, which takes over the bus
 name `org.sailfishos.fingerprint1` and adds the *Visage* section to Settings.
 
-Switch between the two unlock methods at any time:
+Only one of the two unlock methods is active at a time; switch with:
 
 ```sh
 devel-su sailfish-faceunlock-switch fingerprint
